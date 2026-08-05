@@ -55,6 +55,8 @@ In order to use these files to implement the Jenkins pipeline you will first nee
 	Do you want to deploy to Tomcat?
 	Proceed or Abort
 	```
+    Click on either **Proceed** or **Abort** to continue.
+
 	
 7. If deployed successfully to Tomcat, the application should then be accessible with a URL like the following, `http://<TOMCAT_HOST>:<TOMCAT_PORT>/hello/hello` (or `https//...` if the Tomcat is configured to use SSL).
 
