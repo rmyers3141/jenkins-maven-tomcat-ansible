@@ -11,19 +11,19 @@ This project is primarily an exploration of the main features of CI/CD pipelines
 The Java servlet code in this repository is not the primary focus of development and is just an example that has been picked at random for deployment.
 
 ## Prerequisites
-In order to use these files to implement the Jenkins pipeline you will first need the following (ideally running or installed on Linux):
+In order to use these files to implement the Jenkins pipeline you will first need the following, (ideally installed on Linux):
 
-- [x] Access to a Jenkins Controller server.  During testing, version 2.568.1 of Jenkins was used.  
+- [x] Access to a Jenkins Controller server, (during testing version 2.568.1 of Jenkins was used).  
 
-- [x] The Jenkins Controller should be configured with access to a recent Java JDK.  During testing, OpenJDK 21.0.11 2026-04-21 LTS was used.
+- [x] The Jenkins Controller should be configured with access to a recent Java JDK, (during testing OpenJDK 21.0.11 2026-04-21 LTS was used).
 
-- [x] The Jenkins Controller should be configured with access to a recent version of Apache Maven.  During testing, version 3.9.9 was used.
+- [x] The Jenkins Controller should be configured with access to a recent version of Apache Maven, (during testing, version 3.9.9 was used).
 
 - [x] Access by Jenkins to Ansible, in particular, the ability to run the `ansible-playbook` command in order to run [Ansible Playbooks](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html).  You will also need an Ansible inventory file from your environment to use with the `ansible-playbook` command, (the one included here, `inventory.yml`, is an example from a test machine and can be adapted if desired). 
 
 - [x] Following best practice, the *build*, *test*, and *deploy* phases of the Jenkins pipeline should ideally be run on a remote [Jenkins agent](https://www.jenkins.io/doc/book/using/using-agents/) that the Jenkins Controller manages.   The agent on this server will need the same versions of Java JDK and Apache Maven as mentioned above, as well as the `ansible-playbook` command to run Ansible playbooks.  The agent could therefore run on the machine acting as the [Ansible Control Node](https://docs.ansible.com/projects/ansible/latest/network/getting_started/basic_concepts.html#control-node), (if there are no restrictions against doing so).
  
-- [x] An installation of Apache Tomcat.  During testing, version 10.1.57 was used (in conjunction with OpenJDK 21.0.11).
+- [x] A running installation of Apache Tomcat, (during testing version 10.1.57 was used with OpenJDK 21.0.11).
 
 - [x] It is recommended that the Apache Tomcat instance be installed on a remote server that your Ansible *Control Node* manages as an Ansible *Managed Node*.   How this is done is beyond the scope of this README, but you can find further guidance on the [Ansible documentation](https://docs.ansible.com/) web site.
 
