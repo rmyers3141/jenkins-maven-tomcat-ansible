@@ -11,7 +11,7 @@ This project is primarily an exploration of the main features of CI/CD pipelines
 The Java servlet code in this repository is not the primary focus of development and is just an example that has been picked at random for deployment.
 
 ## Prerequisites
-In order to use these files to implement the Jenkins pipeline you will first need the following (ideally) running or installed on Linux:
+In order to use these files to implement the Jenkins pipeline you will first need the following (ideally running or installed on Linux):
 
 - [x] Access to a Jenkins Controller server.  During testing, version 2.568.1 of Jenkins was used.  
 
