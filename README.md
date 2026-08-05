@@ -19,7 +19,7 @@ In order to use these files to implement the Jenkins pipeline you will first nee
 
 - [x] The Jenkins Controller should be configured with access to a recent version of Apache Maven.  During testing, version 3.9.9 was used.
 
-- [x] Access by Jenkins to Ansible, in particular, the ability to run the `ansible-playbook` command in order to run [Ansible Playbooks](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html).  
+- [x] Access by Jenkins to Ansible, in particular, the ability to run the `ansible-playbook` command in order to run [Ansible Playbooks](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html).  You will also need an Ansible inventory file from your environment to use with the `ansible-playbook` command, (the one included here, `inventory.yml`, is an example from a test machine and can be adapted if desired). 
 
 - [x] Following best practice, the *build*, *test*, and *deploy* phases of the Jenkins pipeline should ideally be run on a remote [Jenkins agent](https://www.jenkins.io/doc/book/using/using-agents/) that the Jenkins Controller manages.   The agent on this server will need the same versions of Java JDK and Apache Maven as mentioned above, as well as the `ansible-playbook` command to run Ansible playbooks.  The agent could therefore run on the machine acting as the [Ansible Control Node](https://docs.ansible.com/projects/ansible/latest/network/getting_started/basic_concepts.html#control-node), (if there are no restrictions against doing so).
  
