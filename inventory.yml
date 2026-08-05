@@ -1,0 +1,8 @@
+all:
+  children:
+    tomcat:
+
+tomcat:
+  hosts:
+    alma9c:
+      ansible_host: alma9c.domain1.test

@@ -1,0 +1,35 @@
+---
+- name: Update and restart Tomcat with new WAR
+  hosts:
+    - tomcat
+  become: true
+
+  vars:
+    app_name: hello
+    app_dir: /opt/tomcat/webapps
+    source_war: target/hello-tomcat-1.0.0.war
+    dest_war: "{{ app_dir }}/{{ app_name }}.war"
+
+  tasks:
+    - name: Delete any existing WAR file
+      ansible.builtin.file:
+        path: "{{ dest_war }}"
+        state: absent
+
+    - name: Delete any existing expanded WAR
+      ansible.builtin.file:
+        path: "{{ app_dir }}/{{ app_name }}"
+        state: absent
+
+    - name: Deploy WAR
+      ansible.builtin.copy:
+        src: "{{ source_war }}"
+        dest: "{{ dest_war }}"
+        owner: tomcat
+        group: tomcat
+
+    - name: Restart Tomcat
+      ansible.builtin.systemd_service:
+        name: tomcat
+        state: restarted
+...
